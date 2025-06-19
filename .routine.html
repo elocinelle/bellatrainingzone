@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+/*Make container responsiveL*/
+	
+        body {
+            font-family: 'Manrope', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(45deg, #E680BA 0%, #A688C7 50%, #8E93D6 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 3px solid #A688C7;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #8E24AA;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7B1FA2;
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .week-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .week-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-family: 'Manrope', sans-serif;
+        }
+        
+        .week-btn.active {
+            background: linear-gradient(45deg, #A688C7, #8E24AA);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .week-btn:not(.active) {
+            background: #f8f9fa;
+            color: #666;
+        }
+        
+        .week-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(166, 136, 199, 0.3);
+        }
+        
+        .phase {
+            margin-bottom: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .phase-header {
+            padding: 20px;
+            color: white;
+            font-size: 1.4em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .phase-content {
+            padding: 25px;
+            background: white;
+        }
+        
+        .movement-prep {
+            background: linear-gradient(45deg, #A688C7, #8E93D6);
+        }
+        
+        .strength-work {
+            background: linear-gradient(45deg, #E680BA, #A688C7);
+        }
+        
+        .pitching-skills {
+            background: linear-gradient(45deg, #FFB347, #FF8C69);
+        }
+        
+        .recovery {
+            background: linear-gradient(45deg, #50D0D0, #4ECDC4);
+        }
+        
+        .exercise {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid #A688C7;
+            transition: transform 0.2s ease;
+        }
+        
+        .exercise:hover {
+            transform: translateX(5px);
+        }
+        
+        .exercise-name {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .exercise-details {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+        
+        .bella-tip {
+            background: linear-gradient(45deg, #D4E5D4, #C8E6C9);
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-style: italic;
+            border-left: 4px solid #4CAF50;
+            margin-top: 10px;
+            font-size: 1em;
+        }
+        
+        .bella-tip::before {
+            content: "💡 Bella's Tip: ";
+            font-weight: 600;
+            color: #2E7D32;
+        }
+        
+        .progress-tracker {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #A688C7;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        
+        .custom-checkbox.checked {
+            background: #A688C7;
+            color: white;
+        }
+        
+        .motivation-quotes {
+            background: linear-gradient(45deg, #F3E5F5, #E1BEE7);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .quote {
+            font-size: 1.1em;
+            font-style: italic;
+            color: #7B1FA2;
+            font-weight: 600;
+        }
+        
+        .week-content {
+            display: none;
+        }
+        
+        .week-content.active {
+            display: block;
+        }
+        
+        .timer-section {
+            background: #e8f5e8;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .timer-display {
+            font-size: 2em;
+            font-weight: 700;
+            color: #8E24AA;
+            margin: 10px 0;
+        }
+        
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .timer-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            background: #A688C7;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s ease;
+            font-size: 1em;
+            font-family: 'Manrope', sans-serif;
+        }
+        
+        .timer-btn:hover {
+            background: #8E24AA;
+        }
+        
+        .timer-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .week-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .checkbox-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🥎 Bella's Training Guide 🥎</h1>
+        <p class="subtitle">Your Path to Pitching Power!</p>
+        
+        <div class="week-selector">
+            <button class="week-btn active" onclick="showWeek(1)">Week 1: Learning</button>
+            <button class="week-btn" onclick="showWeek(2)">Week 2: Building</button>
+        </div>
+        
+        <!-- Week 1 Content -->
+        <div id="week1" class="week-content active">
+            <div class="motivation-quotes">
+                <div class="quote">"Every expert was once a beginner. Every pro was once an amateur!" 🌟</div>
+            </div>
+            
+            <div class="timer-section">
+                <div>⏱️ Today's Total Time Goal: 15-20 minutes</div>
+                <div class="timer-display" id="timer">00:00</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" onclick="startTimer()">Start</button>
+                    <button class="timer-btn" onclick="pauseTimer()">Pause</button>
+                    <button class="timer-btn" onclick="resetTimer()">Reset</button>
+                </div>
+            </div>
+            
+            <!-- Movement Prep Phase -->
+            <div class="phase">
+                <div class="phase-header movement-prep">
+                    <span>🏃‍♀️</span>
+                    <span>Phase 1: Wake Up Your Body (3-4 minutes)</span>
+                </div>
+                <div class="phase-content">
+                    <div class="exercise">
+                        <div class="exercise-name">Arm Circles - Get Those Shoulders Ready!</div>
+                        <div class="exercise-details">
+                            <strong>What to do:</strong> Make small circles (8 times), then big circles (8 times), forward then backward<br>
+                            <strong>Week 1 Goal:</strong> Focus on smooth, controlled circles - no rushing!
+                        </div>
+                        <div class="bella-tip">Think about stirring a giant pot of mac and cheese - smooth and steady wins!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Hip Circles - Power Center Activation</div>
+                        <div class="exercise-details">
+                            <strong>What to do:</strong> Hands on hips, make 8 big slow circles each direction<br>
+                            <strong>Week 1 Goal:</strong> Feel those core muscles waking up
+                        </div>
+                        <div class="bella-tip">Pretend you're hula hooping in slow motion - feel that core working!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Leg Swings - Ankle Strength Builder</div>
+                        <div class="exercise-details">
+                            <strong>What to do:</strong> Hold the wall, swing each leg forward/back (8x), then side-to-side (8x)<br>
+                            <strong>Week 1 Goal:</strong> Keep your balance and control the movement
+                        </div>
+                        <div class="bella-tip">This helps prevent those ankle sprains! Strong ankles = confident pitching stance.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Strength Work Phase -->
+            <div class="phase">
+                <div class="phase-header strength-work">
+                    <span>💪</span>
+                    <span>Phase 2: Build Your Foundation (8-10 minutes)</span>
+                </div>
+                <div class="phase-content">
+                    <div class="exercise">
+                        <div class="exercise-name">Plank Hold - Core Power!</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> Hold for 15-20 seconds, work up to 30 seconds<br>
+                            <strong>Form Check:</strong> Straight line from head to heels, squeeze your core like someone's about to tickle you!
+                        </div>
+                        <div class="bella-tip">Strong core = consistent release point. This is where pitching power comes from!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Side Plank - No Energy Leaks!</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> 10-15 seconds each side (drop to knees if needed)<br>
+                            <strong>Why it matters:</strong> Prevents energy from "leaking" during your pitching rotation
+                        </div>
+                        <div class="bella-tip">If this is tough, modify by dropping to your knees - still counts as a win!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Bird Dog - Balance Master</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> 8 reps each side, hold for 3 seconds<br>
+                            <strong>Form Focus:</strong> Reach opposite arm and leg, keep hips level
+                        </div>
+                        <div class="bella-tip">This teaches your body the balance patterns you use when pitching on one leg!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Wall Push-Ups - Throwing Power</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> 8-10 reps, work up to 15<br>
+                            <strong>Form Focus:</strong> Arms at 45 degrees, push through whole hand
+                        </div>
+                        <div class="bella-tip">This builds the pushing strength for your follow-through - crucial for velocity!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Ankle ABCs - Sprain Prevention</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> Draw the alphabet with each foot while sitting<br>
+                            <strong>Focus:</strong> Feel those ankle muscles working
+                        </div>
+                        <div class="bella-tip">Remember all those ankle sprains? This is your secret weapon to prevent them!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Wrist Circles - Ball Control</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> 10 slow circles each direction, each hand<br>
+                            <strong>Feel for:</strong> The forearm muscles working
+                        </div>
+                        <div class="bella-tip">Strong wrists = better ball control and spin. Plus helps with volleyball too!</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pitching Skills Phase -->
+            <div class="phase">
+                <div class="phase-header pitching-skills">
+                    <span>🎯</span>
+                    <span>Phase 3: Perfect Your Skills (4-6 minutes)</span>
+                </div>
+                <div class="phase-content">
+                    <div class="exercise">
+                        <div class="exercise-name">Perfect Circle Magic ✨</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> 10 slow-motion throws focusing on feeling the arm path<br>
+                            <strong>Focus Point:</strong> Feel your hand coming through the same spot every single time
+                        </div>
+                        <div class="bella-tip">The Perfect Circle is teaching your arm the RIGHT way automatically. Trust it and feel the groove!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Stride & Release Timing</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> Use Perfect Circle while stepping toward home plate<br>
+                            <strong>Feel for:</strong> When your front foot lands vs. when your hand releases
+                        </div>
+                        <div class="bella-tip">This timing is what makes college-level pitchers look so smooth and effortless!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Spinner Session</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> 5-8 throws focusing on clean release (don't worry about spin yet)<br>
+                            <strong>Focus:</strong> Just get comfortable with the feeling
+                        </div>
+                        <div class="bella-tip">Good spin starts with a clean release. The spinner will teach your fingers the right timing!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Mirror Work - Form Check</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> Practice pitching motion slowly without a ball<br>
+                            <strong>Check:</strong> Are shoulders square at release? Same arm path every time?
+                        </div>
+                        <div class="bella-tip">If you don't have a mirror, have Mom watch and give you feedback. Two eyes are better than one!</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recovery Phase -->
+            <div class="phase">
+                <div class="phase-header recovery">
+                    <span>🧘‍♀️</span>
+                    <span>Phase 4: Take Care of Your Body (2-3 minutes)</span>
+                </div>
+                <div class="phase-content">
+                    <div class="exercise">
+                        <div class="exercise-name">Cross-Body Arm Stretch</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> 20 seconds each arm<br>
+                            <strong>Feel it:</strong> In the back of your shoulder, not the front
+                        </div>
+                        <div class="bella-tip">This keeps your throwing shoulder healthy for tomorrow's training!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Overhead Reach & Side Bend</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> Reach up and lean to opposite side, 15 seconds each<br>
+                            <strong>Why:</strong> Keeps your lats flexible for full range of motion
+                        </div>
+                        <div class="bella-tip">Flexible lats = more powerful pitching motion. It's like giving your arm more room to work!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Figure-4 Hip Stretch</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> 20 seconds each leg while standing<br>
+                            <strong>Focus:</strong> Keep hips mobile for proper stride mechanics
+                        </div>
+                        <div class="bella-tip">Mobile hips = better stride = more power transfer from legs to arm!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Calf Stretch Against Wall</div>
+                        <div class="exercise-details">
+                            <strong>Week 1 Goal:</strong> 20 seconds each leg<br>
+                            <strong>Why:</strong> Keeps your plant foot stable and strong
+                        </div>
+                        <div class="bella-tip">Flexible calves help your balance during pitching delivery. Every detail matters!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Week 2 Content -->
+        <div id="week2" class="week-content">
+            <div class="motivation-quotes">
+                <div class="quote">"You're not just getting stronger - you're getting SMARTER about your training!" 🧠💪</div>
+            </div>
+            
+            <div class="timer-section">
+                <div>⏱️ Today's Total Time Goal: 18-22 minutes</div>
+                <div class="timer-display" id="timer2">00:00</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" onclick="startTimer2()">Start</button>
+                    <button class="timer-btn" onclick="pauseTimer2()">Pause</button>
+                    <button class="timer-btn" onclick="resetTimer2()">Reset</button>
+                </div>
+            </div>
+            
+            <!-- Week 2 shows same structure but with increased reps/time -->
+            <div class="phase">
+                <div class="phase-header movement-prep">
+                    <span>🏃‍♀️</span>
+                    <span>Phase 1: Wake Up Your Body - Level 2! (3-4 minutes)</span>
+                </div>
+                <div class="phase-content">
+                    <div class="exercise">
+                        <div class="exercise-name">Arm Circles - Faster & Smoother</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Upgrade:</strong> Same circles but focus on smooth speed transitions<br>
+                            <strong>New Challenge:</strong> Can you make them perfectly round?
+                        </div>
+                        <div class="bella-tip">Notice how much smoother this feels than Week 1? That's your brain learning!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Hip Circles - Add Some Flow</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Upgrade:</strong> 10 circles each way, try to make them bigger<br>
+                            <strong>Feel for:</strong> Your core getting stronger and more controlled
+                        </div>
+                        <div class="bella-tip">Your core is already getting stronger! Feel how much easier this is than last week?</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Leg Swings - Ankle Confidence Builder</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Upgrade:</strong> 10 swings each direction, try to go a little higher<br>
+                            <strong>Challenge:</strong> Can you balance better than last week?
+                        </div>
+                        <div class="bella-tip">Those ankles are getting stronger! This is exactly how we prevent future sprains.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="phase">
+                <div class="phase-header strength-work">
+                    <span>💪</span>
+                    <span>Phase 2: Strength Level-Up! (10-12 minutes)</span>
+                </div>
+                <div class="phase-content">
+                    <div class="exercise">
+                        <div class="exercise-name">Plank Hold - Getting Strong!</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> 25-35 seconds (add 5-10 seconds from last week)<br>
+                            <strong>Mental Game:</strong> When it gets hard, that's when the magic happens!
+                        </div>
+                        <div class="bella-tip">If you can hold this longer than Week 1, your core is officially getting stronger!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Side Plank - Balance Boss</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> 15-25 seconds each side<br>
+                            <strong>Upgrade:</strong> Try to lift your top leg for the last 5 seconds!
+                        </div>
+                        <div class="bella-tip">If the leg lift is too hard, just hold longer. Progress isn't always about harder - sometimes it's about better!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Bird Dog - Steady & Strong</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> 10 reps each side, hold for 5 seconds<br>
+                            <strong>Challenge:</strong> Can you keep your hips perfectly level?
+                        </div>
+                        <div class="bella-tip">This exercise is teaching your body the exact balance you need for consistent pitching!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Wall Push-Ups - Power Building</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> 12-18 reps<br>
+                            <strong>Form Focus:</strong> Can you make them slower and more controlled?
+                        </div>
+                        <div class="bella-tip">Slower push-ups = more strength building. You're literally building the muscles for harder throws!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Ankle ABCs - Injury Prevention Pro</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> Full alphabet + spell your name!<br>
+                            <strong>Feel:</strong> Your entire lower leg getting loose and ready for tomorrow
+                        </div>
+                        <div class="bella-tip">This combo keeps your plant leg strong and flexible - crucial for consistent pitching mechanics!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Tracker -->
+        <div class="progress-tracker">
+            <h3>🏆 Today's Mission Complete! 🏆</h3>
+            <p>Check off each phase as you finish it:</p>
+            <div class="checkbox-container">
+                <div class="checkbox-item">
+                    <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                    <span>Movement Prep</span>
+                </div>
+                <div class="checkbox-item">
+                    <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                    <span>Strength Work</span>
+                </div>
+                <div class="checkbox-item">
+                    <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                    <span>Pitching Skills</span>
+                </div>
+                <div class="checkbox-item">
+                    <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                    <span>Recovery</span>
+                </div>
+            </div>
+            <p style="margin-top: 15px; color: #8E24AA; font-weight: 600; font-size: 1.1em;">
+                When all four are checked, you've officially leveled up your pitching game! 🎮⚾
+            </p>
+        </div>
+        
+        <!-- Success Reminders -->
+        <div class="motivation-quotes">
+            <div class="quote">"Remember: You're not just training your body - you're training your MIND to be disciplined, focused, and unstoppable!" 🔥</div>
+        </div>
+        
+        <!-- Houston Heat Tips -->
+        <div class="phase">
+            <div class="phase-header" style="background: linear-gradient(45deg, #FFB347, #FF8C69);">
+                <span>🌡️</span>
+                <span>Houston Heat Hacks</span>
+            </div>
+            <div class="phase-content">
+                <div class="exercise">
+                    <div class="exercise-name">Beat the Heat Strategy</div>
+                    <div class="exercise-details">
+                        <strong>Indoor Days:</strong> AC cranked up, do your full routine inside<br>
+                        <strong>Outdoor Options:</strong> Early morning (before 9 AM) or evening (after 7 PM)<br>
+                        <strong>Hydration Rule:</strong> Water bottle in hand before you even start!
+                    </div>
+                    <div class="bella-tip">Houston summers are no joke! Smart athletes train smart, not just hard.</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ADHD Success Tips -->
+        <div class="phase">
+            <div class="phase-header" style="background: linear-gradient(45deg, #A688C7, #E680BA);">
+                <span>🧠</span>
+                <span>Your ADHD Superpowers</span>
+            </div>
+            <div class="phase-content">
+                <div class="exercise">
+                    <div class="exercise-name">Use Your Brain's Strengths!</div>
+                    <div class="exercise-details">
+                        <strong>Variety is Your Friend:</strong> Four different phases = never boring<br>
+                        <strong>Visual Learning:</strong> Watch yourself in the mirror, use the timer<br>
+                        <strong>Quick Connections:</strong> Your brain is great at linking movement to results<br>
+                        <strong>Hyperfocus Power:</strong> When you're in the zone, you're REALLY in the zone!
+                    </div>
+                    <div class="bella-tip">ADHD brains often make the BEST athletes once they find their system. This is YOUR system!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let timer1 = 0;
+        let timer2 = 0;
+        let interval1 = null;
+        let interval2 = null;
+        let isRunning1 = false;
+        let isRunning2 = false;
+        
+        function showWeek(weekNum) {
+            // Hide all week content
+            document.querySelectorAll('.week-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.week-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected week
+            document.getElementById('week' + weekNum).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+            if (element.classList.contains('checked')) {
+                element.innerHTML = '✓';
+            } else {
+                element.innerHTML = '';
+            }
+        }
+        
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        function startTimer() {
+            if (!isRunning1) {
+                isRunning1 = true;
+                interval1 = setInterval(() => {
+                    timer1++;
+                    document.getElementById('timer').textContent = formatTime(timer1);
+                }, 1000);
+            }
+        }
+        
+        function pauseTimer() {
+            isRunning1 = false;
+            clearInterval(interval1);
+        }
+        
+        function resetTimer() {
+            isRunning1 = false;
+            clearInterval(interval1);
+            timer1 = 0;
+            document.getElementById('timer').textContent = '00:00';
+        }
+        
+        function startTimer2() {
+            if (!isRunning2) {
+                isRunning2 = true;
+                interval2 = setInterval(() => {
+                    timer2++;
+                    document.getElementById('timer2').textContent = formatTime(timer2);
+                }, 1000);
+            }
+        }
+        
+        function pauseTimer2() {
+            isRunning2 = false;
+            clearInterval(interval2);
+        }
+        
+        function resetTimer2() {
+            isRunning2 = false;
+            clearInterval(interval2);
+            timer2 = 0;
+            document.getElementById('timer2').textContent = '00:00';
+        }
+    </script>
+</body>
+</html> Those ankles getting more stable and strong
+                        </div>
+                        <div class="bella-tip">Strong ankles are like having a secret superpower - you'll feel more confident in every sport!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Wrist Circles + Grip Strength</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> 15 circles each way + squeeze a ball 10 times<br>
+                            <strong>Bonus:</strong> If you have a stress ball, squeeze it!
+                        </div>
+                        <div class="bella-tip">Better grip strength = better ball control = better spin on your pitches!</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="phase">
+                <div class="phase-header pitching-skills">
+                    <span>🎯</span>
+                    <span>Phase 3: Skill Development Zone (5-7 minutes)</span>
+                </div>
+                <div class="phase-content">
+                    <div class="exercise">
+                        <div class="exercise-name">Perfect Circle Mastery 🎯</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> 15 throws with focus on CONSISTENT release point<br>
+                            <strong>Mental Focus:</strong> Feel for that "sweet spot" where every throw feels the same
+                        </div>
+                        <div class="bella-tip">By now you should start feeling "the groove" - that place where your arm naturally wants to release the ball!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Stride & Timing Precision</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> Perfect the timing between foot plant and ball release<br>
+                            <strong>Count it out:</strong> "Step-1-2-Release" to feel the rhythm
+                        </div>
+                        <div class="bella-tip">This timing is what separates good pitchers from GREAT pitchers. You're learning college-level skills!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Spinner Spin Development</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> 8-12 throws working on consistent spin direction<br>
+                            <strong>Watch for:</strong> Is the ball spinning the same way each time?
+                        </div>
+                        <div class="bella-tip">Consistent spin = consistent movement = batters who can't figure out your pitches!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Mirror Work - Form Master</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> 20 slow-motion throws, focusing on identical form<br>
+                            <strong>Check:</strong> Does every motion look exactly the same?
+                        </div>
+                        <div class="bella-tip">If your form looks the same in the mirror every time, it will be the same on the mound!</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="phase">
+                <div class="phase-header recovery">
+                    <span>🧘‍♀️</span>
+                    <span>Phase 4: Recovery & Flexibility (3-4 minutes)</span>
+                </div>
+                <div class="phase-content">
+                    <div class="exercise">
+                        <div class="exercise-name">Cross-Body Arm Stretch - Extended</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> 25 seconds each arm<br>
+                            <strong>Feel:</strong> A deeper, more relaxing stretch than Week 1
+                        </div>
+                        <div class="bella-tip">Better flexibility = more range of motion = more potential for velocity!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Overhead Reach & Side Bend Plus</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> 20 seconds each side + add a gentle twist<br>
+                            <strong>Feel:</strong> Your entire side body opening up
+                        </div>
+                        <div class="bella-tip">This stretch is opening up your entire kinetic chain - from legs to fingertips!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Figure-4 Hip Stretch - Deeper</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> 25 seconds each leg<br>
+                            <strong>Challenge:</strong> Can you feel this stretch more than Week 1?
+                        </div>
+                        <div class="bella-tip">Flexible hips = longer stride = more power transfer. Every inch of flexibility counts!</div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-name">Calf Stretch + Ankle Rolls</div>
+                        <div class="exercise-details">
+                            <strong>Week 2 Goal:</strong> 25 seconds calf stretch + 5 ankle rolls each direction<br>
+                            <strong>Feel:</strong>
